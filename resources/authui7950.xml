@@ -114,10 +114,10 @@
 	</element>
 	<element resid="UserListTemplate" height="520rp" sheet="UsersStyle" layoutpos="client" layout="filllayout()">
 		<styledscrollviewer id="atom(UserListFrame)" sheet="ScrollStyle" xscrollable="false">
-			<selector id="atom(UserList)" sheet="UsersStyle" layout="flowlayout(1,1,0,0)" padding="rect(12rp, 0, 0, 0)"/>
+			<selector id="atom(UserList)" sheet="UsersStyle" layout="flowlayout(1,2,2,0)" padding="rect(0rp, 0, 0, 0)"/>
 		</styledscrollviewer>
 	</element>
-	<UserTile resid="UserTileTemplate" margin="rect(0rp,10rp,0rp,10rp)" layout="flowlayout(0,2,0,0)" sheet="UsersStyle">
+	<UserTile resid="UserTileTemplate" margin="rect(0rp,10rp,0rp,60rp)" layout="flowlayout(0,2,2,0)" sheet="UsersStyle">
 		<ZoomableElement id="atom(TileBody)" layout="borderlayout()">
 			<ZoomableElement id="atom(BackColumn)" layout="flowlayout(0,0,0,0)">
 				<button id="atom(BackButton)" accname="resstr(12124)" accessible="true" accrole="43"/>
