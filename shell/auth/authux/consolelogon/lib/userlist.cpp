@@ -368,6 +368,8 @@ HRESULT UserList::ZoomTile(CDUIUserTileElement* userTile)
     //CLogonFrame::GetSingleton()->SetOptions(257 & ~0x20u);
 	if (CLogonFrame::GetSingleton()->m_currentReason == LC::LogonUIRequestReason_LogonUIChange)
 		CLogonFrame::GetSingleton()->SetOptions(MessageOptionFlag::Cancel | MessageOptionFlag::Accessibility | MessageOptionFlag::ShutDownFrame);
+	else if (CBackground::Is7950()) // the back button replaces Switch User
+		CLogonFrame::GetSingleton()->SetOptions(MessageOptionFlag::Accessibility | MessageOptionFlag::ShutDownFrame);
 	else
 		CLogonFrame::GetSingleton()->SetOptions(MessageOptionFlag::SwitchUser | MessageOptionFlag::Accessibility | MessageOptionFlag::ShutDownFrame);
 
