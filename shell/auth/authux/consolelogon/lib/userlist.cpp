@@ -11,7 +11,7 @@ DirectUI::IClassInfo* UserList::Class = nullptr;
 
 static int UnzoomedTileWidth()
 {
-	return CBackground::Is7950() ? 223 : 180;
+	return CBackground::Is7950() ? 213 : 180;
 }
 
 // Only 7950 tiles have a back button
