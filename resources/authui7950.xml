@@ -74,9 +74,19 @@
 							</element>
 						</element>
 					</element>
-					<element id="atom(Status)" visible="false" Enabled="false" layout="flowlayout(0,0,2,2)" minsize="size(0rp,36rp)">
+					<element id="atom(Status)" visible="false" Enabled="false" layout="flowlayout(0,2,2,0)" minsize="size(0rp,36rp)">
+						<element layout="borderlayout()">
+						<element id="atom(StatusUser)" layoutpos="none" visible="false" layout="flowlayout(0,0,0,0)" padding="rect(63rp,9rp,17rp,91rp)">
+							<element id="atom(StatusPicture)" width="199rp" height="199rp" borderthickness="rect(1rp,1rp,1rp,1rp)" bordercolor="white" borderstyle="solid"/>
+						</element>
+						<element layoutpos="client" layout="verticalflowlayout(0,0,0,0)">
+							<element id="atom(StatusName)" layoutpos="none" visible="false" width="400rp" font="resstr(11804)" shadowintensity="75" contentalign="topleft | endellipsis"/>
+							<element layout="flowlayout(0,0,2,0)">
 						<DUIAnimationStrip id="atom(WaitAnimation)" width="20rp" height="20rp" margin="rect(0rp,0rp,5rp,0rp)"/>
-						<element id="atom(StatusText)"/>
+						<element id="atom(StatusText)" font="resstr(11804)" shadowintensity="75"/>
+							</element>
+						</element>
+						</element>
 					</element>
 				</element>
 				<element layout="borderlayout()">
@@ -107,6 +117,7 @@
 		<button id="atom(Checkbox)"/>
 		<element id="atom(Label)"/>
 	</element>
+	<button resid="LogonOptionTemplate" id="atom(LogonOption)" class="Link" sheet="UsersStyle" accessible="true" accrole="30" padding="rect(0rp,0rp,0rp,4rp)"/>
 	<element resid="FieldContainerTemplate" layout="flowlayout(0,0,0,0)" sheet="UsersStyle">
 		<element id="atom(ForceCenter)" width="0rp" height="30rp" layoutpos="None"/>
 		<element id="atom(FieldParent)" layout="filllayout()"/>
@@ -136,6 +147,10 @@
 						<element contentalign="middlecenter" content="icon(84, sysmetric(49), sysmetric(50), library(imageres.dll))"/>
 						<element content="resstr(11403)"/>
 					</element>
+				</element>
+				<element id="atom(LogonOptions)" visible="false" padding="rect(22rp,8rp,0rp,0rp)" layout="verticalflowlayout(0,0,0,0)">
+					<button id="atom(LogonOptionsButton)" class="Link" content="Sign-in options" accname="Sign-in options" accessible="true" accrole="30" padding="rect(0rp,0rp,0rp,6rp)"/>
+					<element id="atom(LogonOptionsContainer)" visible="false" layout="verticalflowlayout(0,0,0,0)"/>
 				</element>
 			</ZoomableElement>
 		</ZoomableElement>
@@ -337,9 +352,9 @@
 				<ZoomableElement width="197rp" height="197rp" accessible="true" accrole="40" accname="resstr(11400)"/>
 			</if>
 			<if class="Link">
-				<button font="resstr(11801)" shadowintensity="75" cursor="hand" contentalign="middlecenter"/>
+				<button font="resstr(11801)" shadowintensity="75" cursor="hand" contentalign="middleleft"/>
 				<if keyfocused="true">
-					<button contentalign="middlecenter|focusrect"/>
+					<button contentalign="middleleft|focusrect"/>
 				</if>
 				<if mousefocused="true">
 					<button fontstyle="underline"/>
