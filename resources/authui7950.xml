@@ -81,7 +81,7 @@
 						</element>
 						<element layoutpos="client" layout="verticalflowlayout(0,0,0,0)">
 							<element id="atom(StatusName)" layoutpos="none" visible="false" width="400rp" font="resstr(11804)" shadowintensity="75" contentalign="topleft | endellipsis"/>
-							<element layout="flowlayout(0,0,2,0)">
+							<element layout="flowlayout(0,0,2,2)">
 						<DUIAnimationStrip id="atom(WaitAnimation)" width="20rp" height="20rp" margin="rect(0rp,0rp,5rp,0rp)"/>
 						<element id="atom(StatusText)" font="resstr(11804)" shadowintensity="75"/>
 							</element>
