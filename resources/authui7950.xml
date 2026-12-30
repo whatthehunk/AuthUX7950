@@ -117,7 +117,7 @@
 			<selector id="atom(UserList)" sheet="UsersStyle" layout="flowlayout(1,2,2,0)" padding="rect(0rp, 0, 0, 0)"/>
 		</styledscrollviewer>
 	</element>
-	<UserTile resid="UserTileTemplate" margin="rect(0rp,10rp,0rp,60rp)" layout="flowlayout(0,2,2,0)" sheet="UsersStyle">
+	<UserTile resid="UserTileTemplate" margin="rect(0rp,10rp,0rp,69rp)" layout="flowlayout(0,2,2,0)" sheet="UsersStyle">
 		<ZoomableElement id="atom(TileBody)" layout="borderlayout()">
 			<ZoomableElement id="atom(BackColumn)" layout="flowlayout(0,0,0,0)">
 				<button id="atom(BackButton)" accname="resstr(12124)" accessible="true" accrole="43"/>
@@ -129,7 +129,7 @@
 			</ZoomableElement>
 			<ZoomableElement id="atom(InfoColumn)" layoutpos="client" layout="verticalflowlayout(0,0,0,0)">
 				<element id="atom(SelectorFieldFrame)" layout="verticalflowlayout(0,0,0,0)"/>
-				<element id="atom(NonSelectorFieldsFrame)" visible="false" padding="rect(17rp,0rp,0rp,0rp)" layout="verticalflowlayout(0,0,0,0)"/>
+				<element id="atom(NonSelectorFieldsFrame)" visible="false" padding="rect(15rp,0rp,0rp,0rp)" layout="verticalflowlayout(0,0,0,0)"/>
 				<element layout="borderlayout()" padding="rect(17rp,0rp,0rp,0rp)">
 					<element layoutpos="left" width="0rp" height="sysmetric(50)"/>
 					<element id="atom(CapsLockWarning)" layoutpos="none" layout="flowlayout(0,2,2,2)">
@@ -296,7 +296,7 @@
 				<UserTile accstate="2"/>
 			</if>
 			<if TileZoomed="false">
-				<UserTile height="250rp"/>
+				<UserTile height="292rp"/>
 			</if>
 			<if id="atom(TileBody)">
 				<if ElementZoomed="true">
@@ -308,7 +308,7 @@
 			</if>
 			<if id="atom(BackColumn)">
 				<if ElementZoomed="true">
-					<ZoomableElement layoutpos="left" width="63rp" padding="rect(0rp,13rp,13rp,0rp)"/>
+					<ZoomableElement layoutpos="left" width="63rp" padding="rect(0rp,22rp,13rp,0rp)"/>
 				</if>
 				<if ElementZoomed="false">
 					<ZoomableElement layoutpos="none"/>
@@ -322,10 +322,10 @@
 			</if>
 			<if id="atom(PictureSlot)">
 				<if ElementZoomed="true">
-					<ZoomableElement layoutpos="left"/>
+					<ZoomableElement layoutpos="left" padding="rect(0rp,9rp,0rp,0rp)"/>
 				</if>
 				<if ElementZoomed="false">
-					<ZoomableElement layoutpos="top"/>
+					<ZoomableElement layoutpos="top" padding="rect(0rp,0rp,0rp,4rp)"/>
 				</if>
 			</if>
 			<if id="atom(PictureContainer)">
@@ -346,18 +346,18 @@
 				</if>
 			</if>
 			<if class="SmallText">
-				<ZoomableElement font="resstr(11800)" shadowintensity="75" width="199rp" contentalign="topcenter | endellipsis"/>
+				<ZoomableElement font="resstr(11800)" shadowintensity="75" width="199rp" contentalign="topleft | endellipsis"/>
 				<if ElementZoomed="true">
 					<ZoomableElement width="400rp" contentalign="topleft | endellipsis" cursor="arrow"/>
 				</if>
 			</if>
 			<if class="LargeText">
-				<ZoomableElement font="resstr(11800)" shadowintensity="75" width="199rp" contentalign="topcenter | endellipsis"/>
+				<ZoomableElement font="resstr(11800)" shadowintensity="75" width="199rp" contentalign="topleft | endellipsis"/>
 				<if ElementZoomed="true">
 					<ZoomableElement font="resstr(11804)" width="400rp" contentalign="topleft | endellipsis" cursor="arrow"/>
 				</if>
 			</if>
-			<RestrictedEdit width="320rp" height="30rp" font="resstr(11800)" shadowintensity="75" margin="rect(0rp, 3rp, 0rp, 3rp)" padding="rect(0rp, 1rp, 0rp, 0rp)" borderthickness="rect(4, 4, 4, 4)" bordercolor="gray" accessible="true" accrole="42" background="resbmp(11003, 7,-1,0,0,1,1)"/>
+			<RestrictedEdit width="320rp" height="30rp" font="resstr(11800)" shadowintensity="75" margin="rect(5rp, 3rp, 0rp, 3rp)" padding="rect(0rp, 1rp, 0rp, 0rp)" borderthickness="rect(4, 4, 4, 4)" bordercolor="gray" accessible="true" accrole="42" background="resbmp(11003, 7,-1,0,0,1,1)"/>
 			<if mousefocused="true">
 				<RestrictedEdit background="resbmp(11002, 7,-1,0,0,1,1)" bordercolor="windowtext"/>
 			</if>
