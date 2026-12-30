@@ -334,6 +334,7 @@ HRESULT UserList::ZoomTile(CDUIUserTileElement* userTile)
     }
 
     ShowBackButton(userTile, CLogonFrame::GetSingleton()->ShouldShowBackButton());
+    CLogonFrame::GetSingleton()->SetTileExtras(userTile);
 
     userTile->SetTileZoomed(true);
     userTile->m_bTileZoomed = true;
@@ -387,6 +388,7 @@ HRESULT UserList::UnzoomList(CDUIUserTileElement* userTile)
 	if (!userTile)
 		return E_INVALIDARG;
 
+	CLogonFrame::GetSingleton()->ClearTileExtras();
 	_ShowEnumeratedTilesWorker(-1);
 
 	m_UserListSelector->SetSelection(userTile);

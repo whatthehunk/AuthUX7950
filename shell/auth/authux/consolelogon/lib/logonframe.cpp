@@ -99,10 +99,131 @@ HRESULT CLogonFrame::CreateStyleParser(DirectUI::DUIXmlParser** outParser)
 	return S_OK;
 }
 
+// Selecting a credential rebuilds the tiles, so it must not happen inside the click event of one
+static Microsoft::WRL::ComPtr<LCPD::ICredentialGroup> g_pendingGroup;
+static Microsoft::WRL::ComPtr<LCPD::ICredential> g_pendingCredential;
+
+static void CALLBACK SelectPendingCredential(HWND, UINT, UINT_PTR timer, DWORD)
+{
+	KillTimer(nullptr, timer);
+	auto group = std::move(g_pendingGroup);
+	auto credential = std::move(g_pendingCredential);
+	if (group && credential)
+		LOG_IF_FAILED(group->put_SelectedCredential(credential.Get()));
+}
+
+static void ShowStatusPart(DirectUI::Element* part, int shownLayoutPos, bool show)
+{
+	if (!part)
+		return;
+	part->SetLayoutPos(show ? shownLayoutPos : -3); // -3 is none
+	part->SetVisible(show);
+}
+
+void CLogonFrame::ClearTileExtras()
+{
+	if (!CBackground::Is7950())
+		return;
+	ShowStatusPart(FindDescendent(DirectUI::StrToID(L"StatusUser")), 0, false);
+	ShowStatusPart(FindDescendent(DirectUI::StrToID(L"StatusName")), -1, false);
+	m_signInOptions.clear();
+	m_optionsGroup.Reset();
+}
+
+void CLogonFrame::SetTileExtras(CDUIUserTileElement* tile)
+{
+	if (!CBackground::Is7950())
+		return;
+	ClearTileExtras();
+
+	auto link = tile->FindDescendent(DirectUI::StrToID(L"LogonOptions"));
+	auto container = tile->FindDescendent(DirectUI::StrToID(L"LogonOptionsContainer"));
+	if (link)
+		link->SetVisible(false);
+	if (!tile->m_dataSourceUser)
+		return;
+
+	// keep the picture and name for the status screen
+	auto statusPicture = FindDescendent(DirectUI::StrToID(L"StatusPicture"));
+	auto statusName = FindDescendent(DirectUI::StrToID(L"StatusName"));
+	auto picture = tile->FindDescendent(DirectUI::StrToID(L"Picture"));
+	Microsoft::WRL::Wrappers::HString name;
+	if (statusPicture && statusName && picture && SUCCEEDED(tile->m_dataSourceUser->get_DisplayName(name.ReleaseAndGetAddressOf())))
+	{
+		if (auto background = picture->GetValue(DirectUI::Element::BackgroundProp, 1, nullptr))
+		{
+			statusPicture->SetValue(DirectUI::Element::BackgroundProp, 1, background);
+			background->Release();
+		}
+		SetContentAndAcc(statusName, name.GetRawBuffer(nullptr));
+		ShowStatusPart(FindDescendent(DirectUI::StrToID(L"StatusUser")), 0, true); // 0 is left
+		ShowStatusPart(statusName, -1, true);
+	}
+
+	// list the account's sign-in methods if there is more than one
+	if (!link || !container || FAILED(tile->m_dataSourceUser.As(&m_optionsGroup)))
+		return;
+	container->DestroyAll(true);
+	container->SetVisible(false);
+
+	Microsoft::WRL::ComPtr<WFC::IObservableVector<LCPD::Credential*>> observable;
+	Microsoft::WRL::ComPtr<WFC::IVector<LCPD::Credential*>> credentials;
+	UINT size = 0;
+	if (FAILED(m_optionsGroup->get_Credentials(&observable)) || FAILED(observable.As(&credentials))
+		|| FAILED(credentials->get_Size(&size)) || size < 2)
+		return;
+
+	for (UINT i = 0; i < size; i++)
+	{
+		Microsoft::WRL::ComPtr<LCPD::ICredential> credential;
+		if (FAILED(credentials->GetAt(i, &credential)))
+			continue;
+
+		Microsoft::WRL::Wrappers::HString label;
+		LOG_IF_FAILED(credential->get_LogoLabel(label.ReleaseAndGetAddressOf()));
+		wchar_t fallback[32];
+		swprintf_s(fallback, L"Option %u", i + 1);
+
+		DirectUI::Element* button = nullptr;
+		if (FAILED(m_xmlParser->CreateElement(L"LogonOptionTemplate", nullptr, container, nullptr, &button))
+			|| FAILED(container->Add(button)))
+			continue;
+		SetContentAndAcc(button, label.Length() ? label.GetRawBuffer(nullptr) : fallback);
+		m_signInOptions.emplace_back(button, credential);
+	}
+	link->SetVisible(true);
+}
+
+bool CLogonFrame::OnSignInOptionsClick(DirectUI::Element* target)
+{
+	if (target->GetID() == DirectUI::StrToID(L"LogonOptionsButton"))
+	{
+		// the button's parent is the options block of its tile
+		if (auto list = target->GetParent()->FindDescendent(DirectUI::StrToID(L"LogonOptionsContainer")))
+			list->SetVisible(!list->GetVisible());
+		return true;
+	}
+
+	for (auto& option : m_signInOptions)
+	{
+		if (option.first == target)
+		{
+			g_pendingGroup = m_optionsGroup;
+			g_pendingCredential = option.second;
+			SetTimer(nullptr, 0, 0, SelectPendingCredential);
+			return true;
+		}
+	}
+	return false;
+}
+
 void CLogonFrame::OnEvent(DirectUI::Event* pEvent)
 {
 	if (pEvent->uidType == DirectUI::Button::Click() && pEvent->nStage == DirectUI::GMF_BUBBLED) //non window specific buttons
 	{
+		if (CBackground::Is7950() && OnSignInOptionsClick(pEvent->peTarget))
+			return DirectUI::HWNDElement::OnEvent(pEvent);
+
 		if (pEvent->peTarget->GetID() == DirectUI::StrToID(L"ShutDownOptions"))
 		{
 			_HandleShutdownChoices();

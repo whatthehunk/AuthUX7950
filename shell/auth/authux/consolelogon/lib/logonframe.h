@@ -6,6 +6,9 @@
 #include "logonviewmanager.h"
 #include "DirectUI/DirectUI.h"
 #include "userlist.h"
+#include <vector>
+
+class CDUIUserTileElement;
 
 class CLogonFrame : public DirectUI::HWNDElement
 {
@@ -30,6 +33,14 @@ public:
 
 	void SetOptions(MessageOptionFlag optionsFlag);
 	bool ShouldShowBackButton();
+
+	// 7950: picture and name beside status messages, and "Sign-in options"
+	void SetTileExtras(CDUIUserTileElement* tile);
+	void ClearTileExtras();
+	bool OnSignInOptionsClick(DirectUI::Element* target);
+
+	Microsoft::WRL::ComPtr<LCPD::ICredentialGroup> m_optionsGroup;
+	std::vector<std::pair<DirectUI::Element*, Microsoft::WRL::ComPtr<LCPD::ICredential>>> m_signInOptions;
 
 	void SetBackgroundGraphics();
 	void RemoveBackgroundGraphics();
